@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paws & Play - Beds & Furniture</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Comic+Neue:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- Navigation Bar (same design) -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <i class="fas fa-paw"></i>
+          <span>Paws & Play</span>
+        </div>
+
+        <div class="nav-menu">
+          <div class="nav-item dropdown">
+            <a href="#" class="nav-link"
+              >Products <i class="fas fa-chevron-down"></i
+            ></a>
+            <div class="dropdown-content">
+              <a href="index.html#dogs">🐕 Dog Accessories</a>
+              <a href="index.html#cats">🐱 Cat Accessories</a>
+              <a href="index.html#birds">🐦 Bird Accessories</a>
+              <a href="index.html#fish">🐠 Fish Accessories</a>
+              <a href="index.html#small-pets">🐹 Small Pets</a>
+            </div>
+          </div>
+
+          <div class="nav-item dropdown">
+            <a href="#" class="nav-link"
+              >Categories <i class="fas fa-chevron-down"></i
+            ></a>
+            <div class="dropdown-content">
+              <a href="toys.html">🎾 Toys & Games</a>
+              <a href="food.html">🍖 Food & Treats</a>
+              <a href="grooming.html">🛁 Grooming</a>
+              <a href="beds.html">🛏️ Beds & Furniture</a>
+              <a href="index.html#clothing">👕 Clothing</a>
+            </div>
+          </div>
+
+          <a href="about.html" class="nav-link">About Us</a>
+        </div>
+
+        <div class="nav-search">
+          <div class="search-container">
+            <input
+              type="text"
+              placeholder="Search beds & furniture..."
+              class="search-input"
+            />
+            <button class="search-btn"><i class="fas fa-search"></i></button>
+          </div>
+        </div>
+
+        <div class="nav-actions">
+          <button class="nav-btn" id="loginBtn">
+            <i class="fas fa-user"></i> Login
+          </button>
+          <button class="nav-btn cart-btn">
+            <i class="fas fa-shopping-cart"></i> <a href="cart.html"> Cart </a
+            ><span class="cart-count">0</span>
+          </button>
+          <button class="nav-btn" id="menuBtn">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="hero-section" style="min-height: 50vh">
+      <div class="hero-content">
+        <h1 class="hero-title">Beds & Furniture</h1>
+        <p class="hero-subtitle">
+          Comfy beds, cozy condos, and sturdy farm comforts
+        </p>
+        <div class="hero-buttons">
+          <a href="#beds" class="btn btn-primary">Shop Beds</a>
+          <a href="index.html#featured" class="btn btn-secondary"
+            >Back to Home</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- Beds & Furniture Catalog (no emoji animations, real photos) -->
+    <main class="main-content" id="beds">
+      <section class="products-section">
+        <div class="container">
+          <h2 class="section-title">🛏️ Beds & Furniture</h2>
+          <div class="products-grid">
+            <!-- Dog Beds -->
+            <div class="product-card">
+              <div class="product-image">
+                <img
+                  class="product-photo"
+                  alt="Orthopedic dog bed"
+                  src="https://images.unsplash.com/photo-1543525324-539b2b53cd29?w=1200&auto=format&fit=crop&q=70"
+                  style="
+                    width: 100%;
+                    border-radius: 14px;
+                    object-fit: cover;
+                    height: 220px;
+                  "
+                />
+                <div class="product-badge">-25%</div>
+              </div>
+              <div class="product-info">
+                <h3>Orthopedic Memory Foam Bed</h3>
+                <p>
+                  Supports joints with high-density foam and washable cover.
+                </p>
+                <div class="product-price">
+                  ₹4,799 <span class="old-price">₹6,399</span>
+                </div>
+                <div class="rating" aria-label="5 out of 5">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star"></i>
+                </div>
+                <button class="btn btn-add-cart">Add to Cart</button>
+              </div>
+            </div>
+
+            <div class="product-card">
+              <div class="product-image">
+                <img
+                  class="product-photo"
+                  alt="Donut dog bed"
+                  src="https://images.unsplash.com/photo-1544568100-847a948585b9?w=1200&auto=format&fit=crop&q=70"
+                  style="
+                    width: 100%;
+                    border-radius: 14px;
+                    object-fit: cover;
+                    height: 220px;
+                  "
+                />
+              </div>
+              <div class="product-info">
+                <h3>Calming Donut Bed</h3>
+                <p>Ultra-plush faux fur for anxious pups and cozy naps.</p>
+                <div class="product-price">₹3,599</div>
+                <div class="rating" aria-label="4.5 out of 5">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star-half-alt"></i>
+                </div>
+                <button class="btn btn-add-cart">Add to Cart</button>
+              </div>
+            </div>
+
+            <!-- Cat Furniture -->
+            <div class="product-card">
+              <div class="product-image">
+                <img
+                  class="product-photo"
+                  alt="Cat condo"
+                  src="https://images.unsplash.com/photo-1566917064199-54c3b39a5cf0?w=1200&auto=format&fit=crop&q=70"
+                  style="
+                    width: 100%;
+                    border-radius: 14px;
+                    object-fit: cover;
+                    height: 220px;
+                  "
+                />
+                <div class="product-badge">Best Seller</div>
+              </div>
+              <div class="product-info">
+                <h3>Multi-level Cat Condo</h3>
+                <p>Perches, hideouts, and sisal posts for scratching fun.</p>
+                <div class="product-price">₹9,599</div>
+                <div class="rating" aria-label="4 out of 5">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="far fa-star"></i>
+                </div>
+                <button class="btn btn-add-cart">Add to Cart</button>
+              </div>
+            </div>
+
+            <div class="product-card">
+              <div class="product-image">
+                <img
+                  class="product-photo"
+                  alt="Cat window perch"
+                  src="https://images.unsplash.com/photo-1611695434369-37c8d9bea2e8?w=1200&auto=format&fit=crop&q=70"
+                  style="
+                    width: 100%;
+                    border-radius: 14px;
+                    object-fit: cover;
+                    height: 220px;
+                  "
+                />
+              </div>
+              <div class="product-info">
+                <h3>Window Perch</h3>
+                <p>Sturdy suction-mount perch for sunbathing and views.</p>
+                <div class="product-price">₹2,799</div>
+                <div class="rating" aria-label="4.5 out of 5">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star-half-alt"></i>
+                </div>
+                <button class="btn btn-add-cart">Add to Cart</button>
+              </div>
+            </div>
+
+            <!-- Cow Comfort -->
+            <div class="product-card">
+              <div class="product-image">
+                <img
+                  class="product-photo"
+                  alt="Cow rubber mat"
+                  src="https://images.unsplash.com/photo-1526318472351-c75fcf070305?w=1200&auto=format&fit=crop&q=70"
+                  style="
+                    width: 100%;
+                    border-radius: 14px;
+                    object-fit: cover;
+                    height: 220px;
+                  "
+                />
+                <div class="product-badge">Farm</div>
+              </div>
+              <div class="product-info">
+                <h3>Stall Rubber Mat</h3>
+                <p>Non-slip, cushioned mats for barn comfort and hygiene.</p>
+                <div class="product-price">₹7,120</div>
+                <div class="rating" aria-label="4 out of 5">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="far fa-star"></i>
+                </div>
+                <button class="btn btn-add-cart">Add to Cart</button>
+              </div>
+            </div>
+
+            <div class="product-card">
+              <div class="product-image">
+                <img
+                  class="product-photo"
+                  alt="Cow brush arch"
+                  src="https://images.unsplash.com/photo-1552954207-1b58b4e5032a?w=1200&auto=format&fit=crop&q=70"
+                  style="
+                    width: 100%;
+                    border-radius: 14px;
+                    object-fit: cover;
+                    height: 220px;
+                  "
+                />
+              </div>
+              <div class="product-info">
+                <h3>Self-Grooming Brush Arch</h3>
+                <p>Mounted brush arch promotes blood flow and relaxation.</p>
+                <div class="product-price">₹10,320</div>
+                <div class="rating" aria-label="4.5 out of 5">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star-half-alt"></i>
+                </div>
+                <button class="btn btn-add-cart">Add to Cart</button>
+              </div>
+            </div>
+
+            <!-- Horse Stalls & Furniture -->
+            <div class="product-card">
+              <div class="product-image">
+                <img
+                  class="product-photo"
+                  alt="Horse stall mat"
+                  src="https://images.unsplash.com/photo-1517849845537-4d257902454a?w=1200&auto=format&fit=crop&q=70"
+                  style="
+                    width: 100%;
+                    border-radius: 14px;
+                    object-fit: cover;
+                    height: 220px;
+                  "
+                />
+                <div class="product-badge">-20%</div>
+              </div>
+              <div class="product-info">
+                <h3>Equine Stall Mat</h3>
+                <p>Shock-absorbing, easy-clean mat for stable comfort.</p>
+                <div class="product-price">
+                  ₹7,679 <span class="old-price">₹9,599</span>
+                </div>
+                <div class="rating" aria-label="4.5 out of 5">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star-half-alt"></i>
+                </div>
+                <button class="btn btn-add-cart">Add to Cart</button>
+              </div>
+            </div>
+
+            <div class="product-card">
+              <div class="product-image">
+                <img
+                  class="product-photo"
+                  alt="Horse hay feeder"
+                  src="https://images.unsplash.com/photo-1502565042320-68f50b9e1f9d?w=1200&auto=format&fit=crop&q=70"
+                  style="
+                    width: 100%;
+                    border-radius: 14px;
+                    object-fit: cover;
+                    height: 220px;
+                  "
+                />
+              </div>
+              <div class="product-info">
+                <h3>Slow-Feed Hay Net</h3>
+                <p>Durable net promotes slower eating and reduces waste.</p>
+                <div class="product-price">₹1,999</div>
+                <div class="rating" aria-label="4 out of 5">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="far fa-star"></i>
+                </div>
+                <button class="btn btn-add-cart">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer (same design) -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <div class="footer-logo">
+              <i class="fas fa-paw"></i>
+              <span>Paws & Play</span>
+            </div>
+            <p>Making pets happy, one accessory at a time!</p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="index.html#featured">Featured Products</a></li>
+              <li><a href="index.html#dogs">Dog Accessories</a></li>
+              <li><a href="index.html#cats">Cat Accessories</a></li>
+              <li><a href="index.html#about">About Us</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h3>Customer Service</h3>
+            <ul>
+              <li><a href="index.html#contact">Contact Us</a></li>
+              <li><a href="index.html#shipping">Shipping Info</a></li>
+              <li><a href="index.html#returns">Returns</a></li>
+              <li><a href="index.html#faq">FAQ</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h3>Newsletter</h3>
+            <p>Subscribe for pet care tips and special offers!</p>
+            <div class="newsletter-form">
+              <input type="email" placeholder="Your email address" />
+              <button class="btn btn-primary">Subscribe</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            &copy; 2024 Paws & Play. All rights reserved. Made with ❤️ for pets!
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Login Slider (shared) -->
+    <div class="slider-overlay" id="sliderOverlay">
+      <div class="slider-container">
+        <div class="slider-content">
+          <div class="slider-header">
+            <h2>Welcome Back!</h2>
+            <button class="close-slider" id="closeSlider">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <form class="login-form">
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" placeholder="Enter your email" />
+            </div>
+            <div class="form-group">
+              <label for="password">Password</label>
+              <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+              />
+            </div>
+            <button type="submit" class="btn btn-primary">Login</button>
+            <p class="form-footer">
+              Don't have an account? <a href="#">Sign up here</a>
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

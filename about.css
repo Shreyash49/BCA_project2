@@ -1,0 +1,48 @@
+/* About page specific styles */
+
+/* Softer gradient for hero to distinguish from home */
+.hero-section {
+  background: linear-gradient(135deg, #ffd3a5 0%, #fd6585 100%);
+}
+
+/* Tighter max-width for story text for better readability */
+#story .product-info {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+#story .product-info p {
+  font-size: 1.05rem;
+  color: #444;
+}
+
+/* Founder card elevation */
+#founder .product-card:first-child {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* Principles cards - subtle color blocks */
+.products-section .product-card .product-info h3 {
+  color: #3a3a3a;
+}
+
+.products-section .product-card {
+  background: #fffdfc;
+}
+
+/* Contact cards icons emphasis */
+#contact .product-card .product-info i {
+  color: #764ba2;
+  margin-right: 8px;
+}
+
+/* Responsive tweaks specific to about */
+@media (max-width: 768px) {
+  .hero-section {
+    min-height: 50vh !important;
+  }
+
+  #story .product-info {
+    padding: 0 4px;
+  }
+}

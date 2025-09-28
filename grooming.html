@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paws & Play - Grooming</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Comic+Neue:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- Navigation Bar (same design) -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <i class="fas fa-paw"></i>
+          <span>Paws & Play</span>
+        </div>
+
+        <div class="nav-menu">
+          <div class="nav-item dropdown">
+            <a href="#" class="nav-link"
+              >Products <i class="fas fa-chevron-down"></i
+            ></a>
+            <div class="dropdown-content">
+              <a href="index.html#dogs">🐕 Dog Accessories</a>
+              <a href="index.html#cats">🐱 Cat Accessories</a>
+              <a href="index.html#birds">🐦 Bird Accessories</a>
+              <a href="index.html#fish">🐠 Fish Accessories</a>
+              <a href="index.html#small-pets">🐹 Small Pets</a>
+            </div>
+          </div>
+
+          <div class="nav-item dropdown">
+            <a href="#" class="nav-link"
+              >Categories <i class="fas fa-chevron-down"></i
+            ></a>
+            <div class="dropdown-content">
+              <a href="toys.html">🎾 Toys & Games</a>
+              <a href="food.html">🍖 Food & Treats</a>
+              <a href="grooming.html">🛁 Grooming</a>
+              <a href="index.html#beds">🛏️ Beds & Furniture</a>
+              <a href="index.html#clothing">👕 Clothing</a>
+            </div>
+          </div>
+
+          <a href="about.html" class="nav-link">About Us</a>
+        </div>
+
+        <div class="nav-search">
+          <div class="search-container">
+            <input
+              type="text"
+              placeholder="Search grooming..."
+              class="search-input"
+            />
+            <button class="search-btn"><i class="fas fa-search"></i></button>
+          </div>
+        </div>
+
+        <div class="nav-actions">
+          <button class="nav-btn" id="loginBtn">
+            <i class="fas fa-user"></i> Login
+          </button>
+          <button class="nav-btn cart-btn">
+            <i class="fas fa-shopping-cart"></i> <a href="cart.html"> Cart </a
+            ><span class="cart-count">0</span>
+          </button>
+          <button class="nav-btn" id="menuBtn">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="hero-section" style="min-height: 50vh">
+      <div class="hero-content">
+        <h1 class="hero-title">Grooming Essentials</h1>
+        <p class="hero-subtitle">
+          Shampoos, brushes, clippers, and more for a clean, happy pet
+        </p>
+        <div class="hero-buttons">
+          <a href="#grooming" class="btn btn-primary">Shop Grooming</a>
+          <a href="index.html#featured" class="btn btn-secondary"
+            >Back to Home</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- Grooming Catalog (no emoji animations, real photos) -->
+    <main class="main-content" id="grooming">
+      <section class="products-section">
+        <div class="container">
+          <h2 class="section-title">🛁 Grooming Products</h2>
+          <div class="products-grid">
+            <!-- Dog Grooming -->
+            <div class="product-card">
+              <div class="product-image">
+                <img
+                  class="product-photo"
+                  alt="Dog grooming shampoo"
+                  src="dog_shampoo.webp"
+                  style="
+                    width: 100%;
+                    border-radius: 14px;
+                    object-fit: cover;
+                    height: 220px;
+                  "
+                />
+                <div class="product-badge">-15%</div>
+              </div>
+              <div class="product-info">
+                <h3>Gentle Dog Shampoo</h3>
+                <p>Oatmeal & aloe formula, tear-free and coat-friendly.</p>
+                <div class="product-price">
+                  ₹815 <span class="old-price">₹959</span>
+                </div>
+                <div class="rating" aria-label="4.5 out of 5">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star-half-alt"></i>
+                </div>
+                <button class="btn btn-add-cart">Add to Cart</button>
+              </div>
+            </div>
+
+            <div class="product-card">
+              <div class="product-image">
+                <img
+                  class="product-photo"
+                  alt="Slicker brush for dogs"
+                  src="/image/grooming/grooming.jpg"
+                  style="
+                    width: 100%;
+                    border-radius: 14px;
+                    object-fit: cover;
+                    height: 220px;
+                  "
+                />
+              </div>
+              <div class="product-info">
+                <h3>Slicker Brush</h3>
+                <p>
+                  Styllent 4‑in‑1 Pet Grooming Set – Self‑Cleaning Slicker
+                  Deshedding Brush + Silicone Bath & Massage Tool + Adjustable
+                  Rubber Bath Scrubber + Ergonomic Nail Clippers – for Dogs &
+                  Cats
+                </p>
+                <div class="product-price">₹349</div>
+                <div class="rating" aria-label="4 out of 5">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="far fa-star"></i>
+                </div>
+                <button class="btn btn-add-cart">Add to Cart</button>
+              </div>
+            </div>
+
+            <!-- Cat Grooming -->
+            <div class="product-card">
+              <div class="product-image">
+                <img
+                  class="product-photo"
+                  alt="Cat grooming wipes"
+                  src="/image/grooming/grooming2.jpg"
+                  style="
+                    width: 100%;
+                    border-radius: 14px;
+                    object-fit: cover;
+                    height: 220px;
+                  "
+                />
+                <div class="product-badge">-10%</div>
+              </div>
+              <div class="product-info">
+                <h3>Pethood pet dogs & cat hair bath brush</h3>
+                <p>
+                  PETHOOD PET Dog & Cat Hair Bath Brush (Combo of 3) Grooming
+                  Accessories | Soft Silicon Brush | Rubber Gloves | Cleaning
+                  Hand Brush (Color May Vary)(Pack of 3)
+                </p>
+                <div class="product-price">
+                  ₹200 <span class="old-price">₹329</span>
+                </div>
+                <div class="rating" aria-label="4 out of 5">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="far fa-star"></i>
+                </div>
+                <button class="btn btn-add-cart">Add to Cart</button>
+              </div>
+            </div>
+
+            <div class="product-card">
+              <div class="product-image">
+                <img
+                  class="product-photo"
+                  alt="Cat nail clippers"
+                  src="/image/grooming/grooming3.jpg"
+                  style="
+                    width: 100%;
+                    border-radius: 14px;
+                    object-fit: cover;
+                    height: 220px;
+                  "
+                />
+              </div>
+              <div class="product-info">
+                <h3>Foaming Cleanser</h3>
+                <p>
+                  The Good Paws Muddy Buddy Paw Cleaner for Dogs & Cats, No
+                  Rinse Foaming Cleanser, Quick Dry, Lick Safe, Allergen Free,
+                  Protects & Moisturizes,...
+                </p>
+                <div class="product-price">₹500</div>
+                <div class="rating" aria-label="4.5 out of 5">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star-half-alt"></i>
+                </div>
+                <button class="btn btn-add-cart">Add to Cart</button>
+              </div>
+            </div>
+
+            <!-- Cow Grooming -->
+            <div class="product-card">
+              <div class="product-image">
+                <img
+                  class="product-photo"
+                  alt="Cow grooming brush"
+                  src="/image/grooming/gromming4.jpg"
+                  style="
+                    width: 100%;
+                    border-radius: 14px;
+                    object-fit: cover;
+                    height: 220px;
+                  "
+                />
+                <div class="product-badge">Farm</div>
+              </div>
+              <div class="product-info">
+                <h3>Grooming Gloves</h3>
+                <p>
+                  laamei Pet Grooming Gloves with Silicone Tips - Hair Remover
+                  Mitt for Long and Short Hair Dogs, Cats, Massaging and Bathing
+                </p>
+                <div class="product-price">₹1,479</div>
+                <div class="rating" aria-label="4 out of 5">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="far fa-star"></i>
+                </div>
+                <button class="btn btn-add-cart">Add to Cart</button>
+              </div>
+            </div>
+
+            <div class="product-card">
+              <div class="product-image">
+                <img
+                  class="product-photo"
+                  alt="Cow shampoo"
+                  src="https://images.unsplash.com/photo-1526318472351-c75fcf070305?w=800&auto=format&fit=crop&q=70"
+                  style="
+                    width: 100%;
+                    border-radius: 14px;
+                    object-fit: cover;
+                    height: 220px;
+                  "
+                />
+              </div>
+              <div class="product-info">
+                <h3>Cattle Coat Wash</h3>
+                <p>Mild pH-balanced cleanser for glossy, healthy coats.</p>
+                <div class="product-price">₹1,359</div>
+                <div class="rating" aria-label="4.5 out of 5">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star-half-alt"></i>
+                </div>
+                <button class="btn btn-add-cart">Add to Cart</button>
+              </div>
+            </div>
+
+            <!-- Horse Grooming -->
+            <div class="product-card">
+              <div class="product-image">
+                <img
+                  class="product-photo"
+                  alt="Horse grooming kit"
+                  src="https://images.unsplash.com/photo-1517849845537-4d257902454a?w=800&auto=format&fit=crop&q=70"
+                  style="
+                    width: 100%;
+                    border-radius: 14px;
+                    object-fit: cover;
+                    height: 220px;
+                  "
+                />
+                <div class="product-badge">Kit</div>
+              </div>
+              <div class="product-info">
+                <h3>Horse Grooming Kit</h3>
+                <p>Curry comb, mane brush, hoof pick—complete barn set.</p>
+                <div class="product-price">₹2,399</div>
+                <div class="rating" aria-label="5 out of 5">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star"></i>
+                </div>
+                <button class="btn btn-add-cart">Add to Cart</button>
+              </div>
+            </div>
+
+            <div class="product-card">
+              <div class="product-image">
+                <img
+                  class="product-photo"
+                  alt="Horse shampoo"
+                  src="https://images.unsplash.com/photo-1502565042320-68f50b9e1f9d?w=800&auto=format&fit=crop&q=70"
+                  style="
+                    width: 100%;
+                    border-radius: 14px;
+                    object-fit: cover;
+                    height: 220px;
+                  "
+                />
+              </div>
+              <div class="product-info">
+                <h3>Equine Shine Shampoo</h3>
+                <p>
+                  Deep-cleansing formula enhances natural sheen and softness.
+                </p>
+                <div class="product-price">₹1,399</div>
+                <div class="rating" aria-label="4 out of 5">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="far fa-star"></i>
+                </div>
+                <button class="btn btn-add-cart">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer (same design) -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <div class="footer-logo">
+              <i class="fas fa-paw"></i>
+              <span>Paws & Play</span>
+            </div>
+            <p>Making pets happy, one accessory at a time!</p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="index.html#featured">Featured Products</a></li>
+              <li><a href="index.html#dogs">Dog Accessories</a></li>
+              <li><a href="index.html#cats">Cat Accessories</a></li>
+              <li><a href="index.html#about">About Us</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h3>Customer Service</h3>
+            <ul>
+              <li><a href="index.html#contact">Contact Us</a></li>
+              <li><a href="index.html#shipping">Shipping Info</a></li>
+              <li><a href="index.html#returns">Returns</a></li>
+              <li><a href="index.html#faq">FAQ</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h3>Newsletter</h3>
+            <p>Subscribe for pet care tips and special offers!</p>
+            <div class="newsletter-form">
+              <input type="email" placeholder="Your email address" />
+              <button class="btn btn-primary">Subscribe</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            &copy; 2024 Paws & Play. All rights reserved. Made with ❤️ for pets!
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Login Slider (shared) -->
+    <div class="slider-overlay" id="sliderOverlay">
+      <div class="slider-container">
+        <div class="slider-content">
+          <div class="slider-header">
+            <h2>Welcome Back!</h2>
+            <button class="close-slider" id="closeSlider">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <form class="login-form">
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" placeholder="Enter your email" />
+            </div>
+            <div class="form-group">
+              <label for="password">Password</label>
+              <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+              />
+            </div>
+            <button type="submit" class="btn btn-primary">Login</button>
+            <p class="form-footer">
+              Don't have an account? <a href="#">Sign up here</a>
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

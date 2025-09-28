@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Cart - Paws & Play</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Comic+Neue:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <a href="index.html">
+            <i class="fas fa-paw"></i>
+            <span>Paws & Play</span>
+          </a>
+        </div>
+        <div class="nav-menu">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="toys.html" class="nav-link">Toys</a>
+          <a href="food.html" class="nav-link">Food</a>
+          <a href="grooming.html" class="nav-link">Grooming</a>
+        </div>
+        <div class="nav-actions">
+          <button class="nav-btn" id="loginBtn">
+            <i class="fas fa-user"></i> Login
+          </button>
+          <span class="nav-btn cart-btn active">
+            <i class="fas fa-shopping-cart"></i> Cart
+            <span class="cart-count">0</span>
+          </span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Cart Page Content -->
+    <main class="cart-page">
+      <div class="container">
+        <!-- Cart Header -->
+        <div class="cart-header">
+          <h1 class="cart-title">
+            <i class="fas fa-shopping-cart"></i>
+            Your Shopping Cart
+            <span class="cart-item-count">(0 items)</span>
+          </h1>
+          <div class="cart-actions">
+            <a href="index.html" class="btn btn-secondary">
+              <i class="fas fa-arrow-left"></i> Continue Shopping
+            </a>
+            <button
+              class="btn btn-outline"
+              onclick="clearEntireCart()"
+              id="clearAllBtn"
+              style="display: none"
+            >
+              <i class="fas fa-trash-alt"></i> Clear All
+            </button>
+          </div>
+        </div>
+
+        <!-- Cart Content -->
+        <div class="cart-layout">
+          <!-- Cart Items Section -->
+          <div class="cart-items-section">
+            <div class="cart-items-header">
+              <h3>Items in Your Cart</h3>
+              <div class="cart-controls">
+                <button class="btn btn-sm" onclick="refreshCart()">
+                  <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+              </div>
+            </div>
+
+            <!-- Cart Items Container -->
+            <div class="cart-items-container" id="cartItemsContainer">
+              <!-- Items will be loaded here -->
+            </div>
+
+            <!-- Empty Cart Message -->
+            <div
+              class="empty-cart-message"
+              id="emptyCartMessage"
+              style="display: none"
+            >
+              <div class="empty-cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+              </div>
+              <h3>Your cart is empty</h3>
+              <p>Looks like you haven't added any items to your cart yet.</p>
+              <div class="empty-cart-actions">
+                <a href="index.html" class="btn btn-primary">
+                  <i class="fas fa-home"></i> Browse Products
+                </a>
+                <a href="toys.html" class="btn btn-secondary">
+                  <i class="fas fa-toys"></i> Shop Toys
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cart Summary Section -->
+          <div class="cart-summary-section">
+            <div class="cart-summary-card">
+              <h3>Order Summary</h3>
+
+              <!-- Price Breakdown -->
+              <div class="price-breakdown">
+                <div class="price-row">
+                  <span>Items (<span id="summaryItemCount">0</span>):</span>
+                  <span id="summarySubtotal">₹0</span>
+                </div>
+
+                <div class="price-row">
+                  <span>Delivery:</span>
+                  <span id="summaryShipping">₹99</span>
+                </div>
+
+                <div class="price-row tax-row">
+                  <span>GST (18%):</span>
+                  <span id="summaryGST">₹0</span>
+                </div>
+
+                <div
+                  class="price-row discount-row"
+                  id="discountRow"
+                  style="display: none"
+                >
+                  <span>Discount:</span>
+                  <span id="summaryDiscount">-₹0</span>
+                </div>
+              </div>
+
+              <hr class="summary-divider" />
+
+              <!-- Total -->
+              <div class="price-row total-row">
+                <span>Total Amount:</span>
+                <span id="summaryTotal">₹0</span>
+              </div>
+
+              <!-- Savings Info -->
+              <div class="savings-info" id="savingsInfo" style="display: none">
+                <i class="fas fa-tag"></i>
+                <span
+                  >You're saving <strong id="totalSavings">₹0</strong> on this
+                  order!</span
+                >
+              </div>
+
+              <!-- Free Shipping Info -->
+              <div class="shipping-info" id="shippingInfo">
+                <div class="shipping-progress">
+                  <div class="shipping-bar">
+                    <div class="shipping-fill" id="shippingFill"></div>
+                  </div>
+                  <p id="shippingText">Add ₹1000 more for FREE delivery</p>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="cart-summary-actions">
+                <button
+                  class="btn btn-primary btn-full"
+                  id="checkoutBtn"
+                  disabled
+                >
+                  <i class="fas fa-credit-card"></i>
+                  Proceed to Checkout
+                </button>
+
+                <div class="payment-options">
+                  <small>We accept:</small>
+                  <div class="payment-icons">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <span class="payment-text">UPI, Net Banking & more</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Promo Code Section -->
+            <div class="promo-code-card">
+              <h4>Have a Promo Code?</h4>
+              <div class="promo-input-group">
+                <input
+                  type="text"
+                  id="promoCodeInput"
+                  placeholder="Enter promo code"
+                  maxlength="20"
+                />
+                <button class="btn btn-secondary" onclick="applyPromoCode()">
+                  Apply
+                </button>
+              </div>
+              <div class="promo-message" id="promoMessage"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none">
+      <div class="loading-spinner">
+        <i class="fas fa-spinner fa-spin"></i>
+        <p>Updating cart...</p>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+
+    <script>
+      // Enhanced Cart Page Logic - Pure Indian Rupees
+      class CartPageManager {
+        constructor() {
+          this.cartData = [];
+          this.promoCode = null;
+          this.promoDiscount = 0;
+          this.freeShippingThreshold = 1000;
+          this.gstRate = 0.18; // 18% GST
+          this.shippingCost = 99;
+
+          this.init();
+        }
+
+        init() {
+          // Wait for main script to load
+          setTimeout(() => {
+            this.loadCartData();
+            this.setupEventListeners();
+            this.updateDisplay();
+          }, 100);
+        }
+
+        setupEventListeners() {
+          // Checkout button
+          document
+            .getElementById("checkoutBtn")
+            .addEventListener("click", () => {
+              this.proceedToCheckout();
+            });
+
+          // Promo code input
+          document
+            .getElementById("promoCodeInput")
+            .addEventListener("keypress", (e) => {
+              if (e.key === "Enter") {
+                this.applyPromoCode();
+              }
+            });
+
+          // Initialize auth if available
+          if (window.AuthManager) {
+            AuthManager.checkSession();
+          }
+        }
+
+        loadCartData() {
+          if (window.CartManager) {
+            this.cartData = CartManager.loadCart();
+            console.log("Cart data loaded:", this.cartData);
+          } else {
+            console.error("CartManager not available");
+            this.cartData = [];
+          }
+        }
+
+        updateDisplay() {
+          this.renderCartItems();
+          this.updateSummary();
+          this.updateCartBadge();
+          this.updateCheckoutButton();
+        }
+
+        renderCartItems() {
+          const container = document.getElementById("cartItemsContainer");
+          const emptyMessage = document.getElementById("emptyCartMessage");
+          const clearAllBtn = document.getElementById("clearAllBtn");
+          const itemCountSpan = document.querySelector(".cart-item-count");
+
+          if (this.cartData.length === 0) {
+            container.style.display = "none";
+            emptyMessage.style.display = "block";
+            clearAllBtn.style.display = "none";
+            itemCountSpan.textContent = "(0 items)";
+            return;
+          }
+
+          container.style.display = "block";
+          emptyMessage.style.display = "none";
+          clearAllBtn.style.display = "inline-flex";
+          itemCountSpan.textContent = `(${this.getTotalItemCount()} items)`;
+
+          let html = "";
+          this.cartData.forEach((item, index) => {
+            const itemTotal = this.calculateItemTotal(item);
+
+            html += `
+            <div class="cart-item" data-item-id="${item.id}">
+              <div class="item-checkbox">
+                <input type="checkbox" id="item-${
+                  item.id
+                }" checked onchange="cartPageManager.toggleItemSelection('${
+              item.id
+            }')">
+              </div>
+              
+              <div class="item-image">
+                <img src="${item.image}" alt="${item.title}" 
+                     onerror="this.src='https://via.placeholder.com/120x120/f0f0f0/666?text=Product'">
+              </div>
+              
+              <div class="item-details">
+                <h4 class="item-title">${item.title}</h4>
+                <p class="item-description">${item.description}</p>
+                <div class="item-meta">
+                  <span class="item-price">₹${this.formatNumber(
+                    item.price
+                  )} each</span>
+                  ${
+                    item.originalPrice && item.originalPrice > item.price
+                      ? `<span class="item-original-price">₹${this.formatNumber(
+                          item.originalPrice
+                        )}</span>`
+                      : ""
+                  }
+                </div>
+              </div>
+              
+              <div class="item-quantity">
+                <label>Quantity:</label>
+                <div class="quantity-controls">
+                  <button class="qty-btn minus" onclick="cartPageManager.updateQuantity('${
+                    item.id
+                  }', ${item.quantity - 1})" 
+                          ${item.quantity <= 1 ? "disabled" : ""}>
+                    <i class="fas fa-minus"></i>
+                  </button>
+                  <input type="number" class="qty-input" value="${
+                    item.quantity
+                  }" min="1" max="99" 
+                         onchange="cartPageManager.updateQuantity('${
+                           item.id
+                         }', this.value)">
+                  <button class="qty-btn plus" onclick="cartPageManager.updateQuantity('${
+                    item.id
+                  }', ${item.quantity + 1})">
+                    <i class="fas fa-plus"></i>
+                  </button>
+                </div>
+              </div>
+              
+              <div class="item-total">
+                <div class="total-price">₹${this.formatNumber(itemTotal)}</div>
+                ${
+                  item.quantity > 1
+                    ? `<small>${item.quantity} × ₹${this.formatNumber(
+                        item.price
+                      )}</small>`
+                    : ""
+                }
+              </div>
+              
+              <div class="item-actions">
+                <button class="btn-icon" onclick="cartPageManager.removeItem('${
+                  item.id
+                }')" title="Remove item">
+                  <i class="fas fa-trash"></i>
+                </button>
+                <button class="btn-icon" onclick="cartPageManager.saveForLater('${
+                  item.id
+                }')" title="Save for later">
+                  <i class="fas fa-heart"></i>
+                </button>
+              </div>
+            </div>
+          `;
+          });
+
+          container.innerHTML = html;
+        }
+
+        updateSummary() {
+          const calculations = this.calculateTotals();
+
+          // Update summary elements
+          document.getElementById("summaryItemCount").textContent =
+            calculations.totalItems;
+          document.getElementById(
+            "summarySubtotal"
+          ).textContent = `₹${this.formatNumber(calculations.subtotal)}`;
+          document.getElementById("summaryShipping").textContent =
+            calculations.shipping === 0
+              ? "FREE"
+              : `₹${this.formatNumber(calculations.shipping)}`;
+          document.getElementById(
+            "summaryGST"
+          ).textContent = `₹${this.formatNumber(calculations.gst)}`;
+          document.getElementById(
+            "summaryTotal"
+          ).textContent = `₹${this.formatNumber(calculations.total)}`;
+
+          // Update discount if applicable
+          const discountRow = document.getElementById("discountRow");
+          if (this.promoDiscount > 0) {
+            discountRow.style.display = "flex";
+            document.getElementById(
+              "summaryDiscount"
+            ).textContent = `-₹${this.formatNumber(this.promoDiscount)}`;
+          } else {
+            discountRow.style.display = "none";
+          }
+
+          // Update savings info
+          const totalSavings =
+            this.calculateTotalSavings() + this.promoDiscount;
+          const savingsInfo = document.getElementById("savingsInfo");
+          if (totalSavings > 0) {
+            savingsInfo.style.display = "flex";
+            document.getElementById(
+              "totalSavings"
+            ).textContent = `₹${this.formatNumber(totalSavings)}`;
+          } else {
+            savingsInfo.style.display = "none";
+          }
+
+          // Update shipping progress
+          this.updateShippingProgress(calculations.subtotal);
+        }
+
+        calculateTotals() {
+          const subtotal = this.cartData.reduce(
+            (sum, item) => sum + this.calculateItemTotal(item),
+            0
+          );
+          const totalItems = this.getTotalItemCount();
+          const shipping =
+            subtotal >= this.freeShippingThreshold ? 0 : this.shippingCost;
+          const gst = Math.round(subtotal * this.gstRate);
+          const discountAmount = this.promoDiscount;
+          const total = subtotal + shipping + gst - discountAmount;
+
+          return {
+            subtotal,
+            totalItems,
+            shipping,
+            gst,
+            discount: discountAmount,
+            total: Math.max(0, total),
+          };
+        }
+
+        calculateItemTotal(item) {
+          return item.price * item.quantity;
+        }
+
+        getTotalItemCount() {
+          return this.cartData.reduce((sum, item) => sum + item.quantity, 0);
+        }
+
+        calculateTotalSavings() {
+          return this.cartData.reduce((savings, item) => {
+            if (item.originalPrice && item.originalPrice > item.price) {
+              return (
+                savings + (item.originalPrice - item.price) * item.quantity
+              );
+            }
+            return savings;
+          }, 0);
+        }
+
+        updateShippingProgress(subtotal) {
+          const shippingInfo = document.getElementById("shippingInfo");
+          const shippingFill = document.getElementById("shippingFill");
+          const shippingText = document.getElementById("shippingText");
+
+          if (subtotal >= this.freeShippingThreshold) {
+            shippingFill.style.width = "100%";
+            shippingText.innerHTML =
+              '<i class="fas fa-check"></i> You qualify for FREE delivery!';
+            shippingText.className = "shipping-qualified";
+          } else {
+            const remaining = this.freeShippingThreshold - subtotal;
+            const progress = (subtotal / this.freeShippingThreshold) * 100;
+            shippingFill.style.width = `${Math.min(progress, 100)}%`;
+            shippingText.innerHTML = `Add ₹${this.formatNumber(
+              remaining
+            )} more for FREE delivery`;
+            shippingText.className = "";
+          }
+        }
+
+        updateQuantity(itemId, newQuantity) {
+          const quantity = Math.max(
+            1,
+            Math.min(99, parseInt(newQuantity) || 1)
+          );
+
+          if (window.CartManager) {
+            CartManager.updateQuantity(itemId, quantity);
+            this.loadCartData();
+            this.updateDisplay();
+
+            if (window.NotificationManager) {
+              NotificationManager.show("Cart updated", "success", 1000);
+            }
+          }
+        }
+
+        removeItem(itemId) {
+          const item = this.cartData.find(
+            (item) => item.id.toString() === itemId.toString()
+          );
+          if (!item) return;
+
+          if (confirm(`Remove "${item.title}" from your cart?`)) {
+            if (window.CartManager) {
+              CartManager.removeItem(itemId);
+              this.loadCartData();
+              this.updateDisplay();
+
+              if (window.NotificationManager) {
+                NotificationManager.show("Item removed from cart", "success");
+              }
+            }
+          }
+        }
+
+        toggleItemSelection(itemId) {
+          // Future feature: allow selecting/deselecting items for checkout
+          console.log("Toggle selection for item:", itemId);
+        }
+
+        saveForLater(itemId) {
+          // Future feature: save items for later
+          if (window.NotificationManager) {
+            NotificationManager.show(
+              "Save for later feature coming soon!",
+              "info"
+            );
+          }
+        }
+
+        applyPromoCode() {
+          const promoInput = document.getElementById("promoCodeInput");
+          const promoMessage = document.getElementById("promoMessage");
+          const code = promoInput.value.trim().toUpperCase();
+
+          if (!code) {
+            this.showPromoMessage("Please enter a promo code", "error");
+            return;
+          }
+
+          // Simulate promo code validation
+          const validCodes = {
+            SAVE10: {
+              discount: 0.1,
+              type: "percentage",
+              message: "10% discount applied!",
+            },
+            FLAT50: {
+              discount: 50,
+              type: "fixed",
+              message: "₹50 discount applied!",
+            },
+            FREESHIP: {
+              discount: 99,
+              type: "shipping",
+              message: "Free shipping applied!",
+            },
+            NEWUSER: {
+              discount: 0.15,
+              type: "percentage",
+              message: "15% new user discount applied!",
+            },
+          };
+
+          if (validCodes[code]) {
+            const promo = validCodes[code];
+            const subtotal = this.cartData.reduce(
+              (sum, item) => sum + this.calculateItemTotal(item),
+              0
+            );
+
+            if (promo.type === "percentage") {
+              this.promoDiscount = Math.round(subtotal * promo.discount);
+            } else {
+              this.promoDiscount = promo.discount;
+            }
+
+            this.promoCode = code;
+            this.showPromoMessage(promo.message, "success");
+            promoInput.disabled = true;
+
+            // Add remove promo button
+            const removeBtn = document.createElement("button");
+            removeBtn.className = "btn btn-sm btn-outline";
+            removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+            removeBtn.onclick = () => this.removePromoCode();
+            promoInput.parentNode.appendChild(removeBtn);
+          } else {
+            this.showPromoMessage("Invalid promo code", "error");
+          }
+
+          this.updateDisplay();
+        }
+
+        removePromoCode() {
+          this.promoCode = null;
+          this.promoDiscount = 0;
+
+          const promoInput = document.getElementById("promoCodeInput");
+          promoInput.value = "";
+          promoInput.disabled = false;
+
+          // Remove the remove button
+          const removeBtn = promoInput.parentNode.querySelector(".btn-outline");
+          if (removeBtn) removeBtn.remove();
+
+          this.showPromoMessage("Promo code removed", "info");
+          this.updateDisplay();
+        }
+
+        showPromoMessage(message, type) {
+          const promoMessage = document.getElementById("promoMessage");
+          promoMessage.textContent = message;
+          promoMessage.className = `promo-message ${type}`;
+
+          setTimeout(() => {
+            promoMessage.textContent = "";
+            promoMessage.className = "promo-message";
+          }, 3000);
+        }
+
+        updateCartBadge() {
+          const badges = document.querySelectorAll(".cart-count");
+          const count = this.getTotalItemCount();
+
+          badges.forEach((badge) => {
+            badge.textContent = count;
+          });
+        }
+
+        updateCheckoutButton() {
+          const checkoutBtn = document.getElementById("checkoutBtn");
+          const hasItems = this.cartData.length > 0;
+
+          checkoutBtn.disabled = !hasItems;
+          checkoutBtn.innerHTML = hasItems
+            ? '<i class="fas fa-credit-card"></i> Proceed to Checkout'
+            : '<i class="fas fa-shopping-cart"></i> Cart is Empty';
+        }
+
+        proceedToCheckout() {
+          if (this.cartData.length === 0) return;
+
+          const calculations = this.calculateTotals();
+
+          if (window.NotificationManager) {
+            NotificationManager.show(
+              `Proceeding to checkout with ${
+                calculations.totalItems
+              } items (₹${this.formatNumber(calculations.total)})`,
+              "info"
+            );
+          }
+
+          // Here you would redirect to actual checkout page
+          console.log("Checkout data:", {
+            items: this.cartData,
+            calculations: calculations,
+            promoCode: this.promoCode,
+          });
+        }
+
+        refreshCart() {
+          this.showLoading(true);
+
+          setTimeout(() => {
+            this.loadCartData();
+            this.updateDisplay();
+            this.showLoading(false);
+
+            if (window.NotificationManager) {
+              NotificationManager.show("Cart refreshed", "success", 1000);
+            }
+          }, 500);
+        }
+
+        showLoading(show) {
+          const overlay = document.getElementById("loadingOverlay");
+          overlay.style.display = show ? "flex" : "none";
+        }
+
+        formatNumber(number) {
+          return new Intl.NumberFormat("en-IN").format(Math.round(number));
+        }
+      }
+
+      // Global functions for HTML onclick events
+      function clearEntireCart() {
+        if (confirm("Are you sure you want to clear your entire cart?")) {
+          if (window.CartManager) {
+            CartManager.clearCart();
+            cartPageManager.loadCartData();
+            cartPageManager.updateDisplay();
+
+            if (window.NotificationManager) {
+              NotificationManager.show("Cart cleared", "info");
+            }
+          }
+        }
+      }
+
+      function refreshCart() {
+        cartPageManager.refreshCart();
+      }
+
+      function applyPromoCode() {
+        cartPageManager.applyPromoCode();
+      }
+
+      // Initialize cart page manager
+      let cartPageManager;
+      document.addEventListener("DOMContentLoaded", function () {
+        cartPageManager = new CartPageManager();
+      });
+    </script>
+  </body>
+</html>

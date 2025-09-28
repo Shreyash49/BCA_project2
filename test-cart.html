@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cart Test - Paws & Play</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div style="padding: 50px; max-width: 800px; margin: 0 auto">
+      <h1>Cart Functionality Test</h1>
+
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+          gap: 20px;
+          margin: 30px 0;
+        "
+      >
+        <!-- Test Product 1 -->
+        <div class="product-card">
+          <div class="product-image">
+            <img
+              src="https://images.unsplash.com/photo-1551717743-49959800b1f6?w=800&auto=format&fit=crop&q=70"
+              alt="Dog collar"
+              style="
+                width: 100%;
+                border-radius: 14px;
+                object-fit: cover;
+                height: 220px;
+              "
+            />
+          </div>
+          <div class="product-info">
+            <h3>Test Dog Collar</h3>
+            <p>Premium leather collar for dogs</p>
+            <div class="product-price">₹1,599</div>
+            <button class="btn btn-add-cart">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Test Product 2 -->
+        <div class="product-card">
+          <div class="product-image">
+            <img
+              src="https://images.unsplash.com/photo-1574158622682-e40e69881006?w=800&auto=format&fit=crop&q=70"
+              alt="Cat toy"
+              style="
+                width: 100%;
+                border-radius: 14px;
+                object-fit: cover;
+                height: 220px;
+              "
+            />
+          </div>
+          <div class="product-info">
+            <h3>Test Cat Toy</h3>
+            <p>Interactive feather toy for cats</p>
+            <div class="product-price">₹799</div>
+            <button class="btn btn-add-cart">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin: 30px 0;
+          padding: 20px;
+          background: #f8f9fa;
+          border-radius: 10px;
+        "
+      >
+        <h3>Cart Status</h3>
+        <p>Items in cart: <span class="cart-count">0</span></p>
+        <button onclick="CartManager.debugCart()" class="btn btn-secondary">
+          Debug Cart
+        </button>
+        <button onclick="CartManager.clearCart()" class="btn btn-outline">
+          Clear Cart
+        </button>
+        <a href="cart.html" class="btn btn-primary">View Cart Page</a>
+      </div>
+
+      <div style="margin: 30px 0">
+        <h3>Test Actions</h3>
+        <button onclick="testAddItem()" class="btn btn-primary">
+          Add Test Item
+        </button>
+        <button onclick="showCartSummary()" class="btn btn-secondary">
+          Show Cart Summary
+        </button>
+      </div>
+
+      <div
+        id="output"
+        style="
+          margin: 20px 0;
+          padding: 15px;
+          background: #fff;
+          border: 1px solid #ddd;
+          border-radius: 5px;
+          font-family: monospace;
+          white-space: pre-wrap;
+        "
+      ></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+      function testAddItem() {
+        const testItem = {
+          title: "Manual Test Product",
+          description: "Added via test function",
+          price: 999,
+          image: "https://via.placeholder.com/200x200?text=Test",
+        };
+
+        const success = CartManager.addItem(testItem);
+        document.getElementById(
+          "output"
+        ).textContent = `Add item result: ${success}\nCart count: ${CartManager.getTotalCount()}`;
+      }
+
+      function showCartSummary() {
+        const summary = CartManager.getCartSummary();
+        document.getElementById("output").textContent = JSON.stringify(
+          summary,
+          null,
+          2
+        );
+      }
+
+      // Initialize when page loads
+      document.addEventListener("DOMContentLoaded", function () {
+        setTimeout(() => {
+          document.getElementById("output").textContent =
+            "Cart system loaded. Try adding items to test.";
+        }, 500);
+      });
+    </script>
+  </body>
+</html>
+<script>
+  function testRemoveItem() {
+    const cartItems = CartManager.loadCart();
+    if (cartItems.length > 0) {
+      const itemToRemove = cartItems[0];
+      console.log("Removing item:", itemToRemove);
+      CartManager.removeItem(itemToRemove.id);
+
+      document.getElementById("output").textContent =
+        `Removed item: ${itemToRemove.title}\n` +
+        `Remaining items: ${CartManager.getTotalCount()}`;
+    } else {
+      document.getElementById("output").textContent = "No items to remove";
+    }
+  }
+</script>

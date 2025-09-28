@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About • Paws & Play</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="about.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Comic+Neue:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- Navigation Bar (same design) -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <i class="fas fa-paw"></i>
+          <span> Paws & Play</span>
+        </div>
+
+        <div class="nav-menu">
+          <div class="nav-item dropdown">
+            <a href="#" class="nav-link"
+              >Products <i class="fas fa-chevron-down"></i
+            ></a>
+            <div class="dropdown-content">
+              <a href="index.html#dogs">🐕 Dog Accessories</a>
+              <a href="index.html#cats">🐱 Cat Accessories</a>
+              <a href="index.html#birds">🐦 Bird Accessories</a>
+              <a href="index.html#fish">🐠 Fish Accessories</a>
+              <a href="index.html#small-pets">🐹 Small Pets</a>
+            </div>
+          </div>
+
+          <div class="nav-item dropdown">
+            <a href="#" class="nav-link"
+              >Categories <i class="fas fa-chevron-down"></i
+            ></a>
+            <div class="dropdown-content">
+              <a href="toys.html">🎾 Toys & Games</a>
+              <a href="food.html">🍖 Food & Treats</a>
+              <a href="grooming.html">🛁 Grooming</a>
+              <a href="beds.html">🛏️ Beds & Furniture</a>
+              <a href="clothing.html">👕 Clothing</a>
+            </div>
+          </div>
+
+          <a href="about.html" class="nav-link">About Us</a>
+        </div>
+
+        <div class="nav-search">
+          <div class="search-container">
+            <input type="text" placeholder="Search..." class="search-input" />
+            <button class="search-btn"><i class="fas fa-search"></i></button>
+          </div>
+        </div>
+
+        <div class="nav-actions">
+          <button class="nav-btn" id="loginBtn">
+            <i class="fas fa-user"></i> Login
+          </button>
+          <button class="nav-btn cart-btn">
+            <i class="fas fa-shopping-cart"></i> <a href="cart.html"> Cart </a
+            ><span class="cart-count">0</span>
+          </button>
+          <button class="nav-btn" id="menuBtn">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero / Intro -->
+    <header class="hero-section" style="min-height: 60vh">
+      <div class="hero-content">
+        <h1 class="hero-title">Hello, I’m Shreyash Gaur</h1>
+        <p class="hero-subtitle">
+          Founder & CEO of Paws & Play — building joyful lives for pets and
+          their humans
+        </p>
+        <div class="hero-buttons">
+          <a href="#story" class="btn btn-primary">Read My Journey</a>
+          <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Founder Card -->
+      <section class="products-section" id="founder">
+        <div class="container">
+          <div
+            class="products-grid"
+            style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr))"
+          >
+            <div class="product-card">
+              <div class="product-image">
+                <img
+                  alt="Shreyash Gaur, Founder of Paws & Play"
+                  src="WhatsApp Image 2025-09-09 at 13.05.37_97adbdcf.jpg"
+                  style="
+                    width: 100%;
+                    border-radius: 14px;
+                    object-fit: cover;
+                    height: 500px;
+                  "
+                />
+              </div>
+              <div class="product-info">
+                <h3>Shreyash Gaur</h3>
+                <p>Founder & CEO, Paws & Play</p>
+                <div class="rating" aria-label="Founder profile">
+                  <i class="fas fa-location-dot"></i> Delhi, India
+                </div>
+              </div>
+            </div>
+
+            <div class="product-card" id="story">
+              <div class="product-info">
+                <h3>The Journey</h3>
+                <p>
+                  Paws & Play began with a simple belief I held as a kid in
+                  Delhi — that pets make families brighter, kinder, and more
+                  connected. From rescuing street puppies to helping friends
+                  find safe toys for their cats, I saw a gap: families needed
+                  trusted, joyful essentials that were as thoughtful as the love
+                  they give.
+                </p>
+                <p>
+                  In 2022, I set out to build a brand that blends quality with
+                  delight. I spent months speaking with veterinarians, visiting
+                  small manufacturers, and testing products with real families.
+                  We curated materials that are gentle, durable, and safe — and
+                  designed everything with playfulness at heart.
+                </p>
+                <p>
+                  Today, Paws & Play ships across India, partnering with ethical
+                  makers and giving back to local shelters. Our mission is
+                  clear: to make every pet’s everyday — mealtime, naptime,
+                  walk-time — feel special.
+                </p>
+                <p>
+                  This company is a promise: to put pets first, to be honest
+                  with our customers, and to keep building products that spark
+                  joy.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Values -->
+      <section class="products-section">
+        <div class="container">
+          <h2 class="section-title">Our Principles</h2>
+          <div class="products-grid">
+            <div class="product-card">
+              <div class="product-info">
+                <h3>Quality & Safety</h3>
+                <p>
+                  Vet-advised, safety-tested, and built to last — so you can
+                  relax.
+                </p>
+              </div>
+            </div>
+            <div class="product-card">
+              <div class="product-info">
+                <h3>Joyful Design</h3>
+                <p>
+                  Products that make tails wag, whiskers twitch, and kids smile.
+                </p>
+              </div>
+            </div>
+            <div class="product-card">
+              <div class="product-info">
+                <h3>Community First</h3>
+                <p>
+                  We support local shelters and encourage adoption & responsible
+                  care.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="products-section" id="contact">
+        <div class="container">
+          <h2 class="section-title">Contact</h2>
+          <div
+            class="products-grid"
+            style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))"
+          >
+            <div class="product-card">
+              <div class="product-info">
+                <h3>Location</h3>
+                <p><i class="fas fa-location-dot"></i> Delhi, India</p>
+              </div>
+            </div>
+            <div class="product-card">
+              <div class="product-info">
+                <h3>Phone</h3>
+                <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+              </div>
+            </div>
+            <div class="product-card">
+              <div class="product-info">
+                <h3>Email</h3>
+                <p><i class="fas fa-envelope"></i> hello@pawsandplay.in</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer (same design) -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <div class="footer-logo">
+              <i class="fas fa-paw"></i>
+              <span>Paws & Play</span>
+            </div>
+            <p>Making pets happy, one accessory at a time!</p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="index.html#featured">Featured Products</a></li>
+              <li><a href="index.html#dogs">Dog Accessories</a></li>
+              <li><a href="index.html#cats">Cat Accessories</a></li>
+              <li><a href="about.html">About Us</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h3>Customer Service</h3>
+            <ul>
+              <li><a href="index.html#contact">Contact Us</a></li>
+              <li><a href="index.html#shipping">Shipping Info</a></li>
+              <li><a href="index.html#returns">Returns</a></li>
+              <li><a href="index.html#faq">FAQ</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h3>Newsletter</h3>
+            <p>Subscribe for pet care tips and special offers!</p>
+            <div class="newsletter-form">
+              <input type="email" placeholder="Your email address" />
+              <button class="btn btn-primary">Subscribe</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            &copy; 2024 Paws & Play. All rights reserved. Made with ❤️ for pets!
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Login Slider (shared) -->
+    <div class="slider-overlay" id="sliderOverlay">
+      <div class="slider-container">
+        <div class="slider-content">
+          <div class="slider-header">
+            <h2>Welcome Back!</h2>
+            <button class="close-slider" id="closeSlider">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <form class="login-form">
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" placeholder="Enter your email" />
+            </div>
+            <div class="form-group">
+              <label for="password">Password</label>
+              <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+              />
+            </div>
+            <button type="submit" class="btn btn-primary">Login</button>
+            <p class="form-footer">
+              Don't have an account? <a href="#">Sign up here</a>
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

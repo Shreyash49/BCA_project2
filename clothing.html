@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paws & Play - Clothing</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Comic+Neue:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- Navigation Bar (same design) -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <i class="fas fa-paw"></i>
+          <span>Paws & Play</span>
+        </div>
+
+        <div class="nav-menu">
+          <div class="nav-item dropdown">
+            <a href="#" class="nav-link"
+              >Products <i class="fas fa-chevron-down"></i
+            ></a>
+            <div class="dropdown-content">
+              <a href="index.html#dogs">🐕 Dog Accessories</a>
+              <a href="index.html#cats">🐱 Cat Accessories</a>
+              <a href="index.html#birds">🐦 Bird Accessories</a>
+              <a href="index.html#fish">🐠 Fish Accessories</a>
+              <a href="index.html#small-pets">🐹 Small Pets</a>
+            </div>
+          </div>
+
+          <div class="nav-item dropdown">
+            <a href="#" class="nav-link"
+              >Categories <i class="fas fa-chevron-down"></i
+            ></a>
+            <div class="dropdown-content">
+              <a href="toys.html">🎾 Toys & Games</a>
+              <a href="food.html">🍖 Food & Treats</a>
+              <a href="grooming.html">🛁 Grooming</a>
+              <a href="beds.html">🛏️ Beds & Furniture</a>
+              <a href="clothing.html">👕 Clothing</a>
+            </div>
+          </div>
+
+          <a href="about.html" class="nav-link">About Us</a>
+        </div>
+
+        <div class="nav-search">
+          <div class="search-container">
+            <input
+              type="text"
+              placeholder="Search clothing..."
+              class="search-input"
+            />
+            <button class="search-btn"><i class="fas fa-search"></i></button>
+          </div>
+        </div>
+
+        <div class="nav-actions">
+          <button class="nav-btn" id="loginBtn">
+            <i class="fas fa-user"></i> Login
+          </button>
+          <button class="nav-btn cart-btn">
+            <i class="fas fa-shopping-cart"></i> <a href="cart.html"> Cart </a>
+            <span class="cart-count">0</span>
+          </button>
+          <button class="nav-btn" id="menuBtn">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="hero-section" style="min-height: 50vh">
+      <div class="hero-content">
+        <h1 class="hero-title">Clothing & Wearables</h1>
+        <p class="hero-subtitle">
+          Cozy sweaters, raincoats, booties and more—style and comfort
+        </p>
+        <div class="hero-buttons">
+          <a href="#clothing" class="btn btn-primary">Shop Clothing</a>
+          <a href="index.html#featured" class="btn btn-secondary"
+            >Back to Home</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- Clothing Catalog (no emoji animations, real photos) -->
+    <main class="main-content" id="clothing">
+      <section class="products-section">
+        <div class="container">
+          <h2 class="section-title">👕 Clothing & Wearables</h2>
+          <div class="products-grid">
+            <!-- Dog Clothing -->
+            <div class="product-card">
+              <div class="product-image">
+                <img
+                  class="product-photo"
+                  alt="Dog raincoat"
+                  src="https://images.unsplash.com/photo-1568572933382-74d440642117?w=1200&auto=format&fit=crop&q=70"
+                  style="
+                    width: 100%;
+                    border-radius: 14px;
+                    object-fit: cover;
+                    height: 220px;
+                  "
+                />
+                <div class="product-badge">-20%</div>
+              </div>
+              <div class="product-info">
+                <h3>Waterproof Dog Raincoat</h3>
+                <p>
+                  Reflective trim, adjustable straps, lightweight protection.
+                </p>
+                <div class="product-price">
+                  ₹1,919 <span class="old-price">₹2,399</span>
+                </div>
+                <div class="rating" aria-label="4.5 out of 5">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star-half-alt"></i>
+                </div>
+                <button class="btn btn-add-cart">Add to Cart</button>
+              </div>
+            </div>
+
+            <div class="product-card">
+              <div class="product-image">
+                <img
+                  class="product-photo"
+                  alt="Dog sweater"
+                  src="https://images.unsplash.com/photo-1619983081549-ec0d3e09af8d?w=1200&auto=format&fit=crop&q=70"
+                  style="
+                    width: 100%;
+                    border-radius: 14px;
+                    object-fit: cover;
+                    height: 220px;
+                  "
+                />
+              </div>
+              <div class="product-info">
+                <h3>Knit Dog Sweater</h3>
+                <p>Warm chunky knit with stretch for comfy winter walks.</p>
+                <div class="product-price">₹1,599</div>
+                <div class="rating" aria-label="4 out of 5">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="far fa-star"></i>
+                </div>
+                <button class="btn btn-add-cart">Add to Cart</button>
+              </div>
+            </div>
+
+            <!-- Cat Clothing -->
+            <div class="product-card">
+              <div class="product-image">
+                <img
+                  class="product-photo"
+                  alt="Cat hoodie"
+                  src="https://images.unsplash.com/photo-1555685812-4b943f1cb0eb?w=1200&auto=format&fit=crop&q=70"
+                  style="
+                    width: 100%;
+                    border-radius: 14px;
+                    object-fit: cover;
+                    height: 220px;
+                  "
+                />
+                <div class="product-badge">New</div>
+              </div>
+              <div class="product-info">
+                <h3>Soft Cat Hoodie</h3>
+                <p>Lightweight fleece hoodie for extra cozy cuddle time.</p>
+                <div class="product-price">₹1,319</div>
+                <div class="rating" aria-label="4.5 out of 5">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star-half-alt"></i>
+                </div>
+                <button class="btn btn-add-cart">Add to Cart</button>
+              </div>
+            </div>
+
+            <div class="product-card">
+              <div class="product-image">
+                <img
+                  class="product-photo"
+                  alt="Cat bow tie collar"
+                  src="https://images.unsplash.com/photo-1555685812-1638a3881041?w=1200&auto=format&fit=crop&q=70"
+                  style="
+                    width: 100%;
+                    border-radius: 14px;
+                    object-fit: cover;
+                    height: 220px;
+                  "
+                />
+              </div>
+              <div class="product-info">
+                <h3>Bow Tie Collar</h3>
+                <p>Breakaway safety collar with stylish removable bow tie.</p>
+                <div class="product-price">₹799</div>
+                <div class="rating" aria-label="4 out of 5">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="far fa-star"></i>
+                </div>
+                <button class="btn btn-add-cart">Add to Cart</button>
+              </div>
+            </div>
+
+            <!-- Cow Wearables -->
+            <div class="product-card">
+              <div class="product-image">
+                <img
+                  class="product-photo"
+                  alt="Cow fly sheet"
+                  src="https://images.unsplash.com/photo-1526318472351-c75fcf070305?w=1200&auto=format&fit=crop&q=70"
+                  style="
+                    width: 100%;
+                    border-radius: 14px;
+                    object-fit: cover;
+                    height: 220px;
+                  "
+                />
+                <div class="product-badge">Farm</div>
+              </div>
+              <div class="product-info">
+                <h3>Fly Sheet Cover</h3>
+                <p>Breathable mesh keeps flies away and stays secure.</p>
+                <div class="product-price">₹2,799</div>
+                <div class="rating" aria-label="4 out of 5">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="far fa-star"></i>
+                </div>
+                <button class="btn btn-add-cart">Add to Cart</button>
+              </div>
+            </div>
+
+            <div class="product-card">
+              <div class="product-image">
+                <img
+                  class="product-photo"
+                  alt="Cow winter blanket"
+                  src="https://images.unsplash.com/photo-1552954207-1b58b4e5032a?w=1200&auto=format&fit=crop&q=70"
+                  style="
+                    width: 100%;
+                    border-radius: 14px;
+                    object-fit: cover;
+                    height: 220px;
+                  "
+                />
+              </div>
+              <div class="product-info">
+                <h3>Insulated Winter Blanket</h3>
+                <p>Weather-resistant outer shell with warm inner lining.</p>
+                <div class="product-price">₹3,999</div>
+                <div class="rating" aria-label="4.5 out of 5">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star-half-alt"></i>
+                </div>
+                <button class="btn btn-add-cart">Add to Cart</button>
+              </div>
+            </div>
+
+            <!-- Horse Wearables -->
+            <div class="product-card">
+              <div class="product-image">
+                <img
+                  class="product-photo"
+                  alt="Horse turnout sheet"
+                  src="https://images.unsplash.com/photo-1517849845537-4d257902454a?w=1200&auto=format&fit=crop&q=70"
+                  style="
+                    width: 100%;
+                    border-radius: 14px;
+                    object-fit: cover;
+                    height: 220px;
+                  "
+                />
+                <div class="product-badge">-15%</div>
+              </div>
+              <div class="product-info">
+                <h3>Turnout Sheet</h3>
+                <p>
+                  Waterproof, breathable turnout sheet for variable weather.
+                </p>
+                <div class="product-price">
+                  ₹6,799 <span class="old-price">₹7,999</span>
+                </div>
+                <div class="rating" aria-label="4.5 out of 5">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star-half-alt"></i>
+                </div>
+                <button class="btn btn-add-cart">Add to Cart</button>
+              </div>
+            </div>
+
+            <div class="product-card">
+              <div class="product-image">
+                <img
+                  class="product-photo"
+                  alt="Horse fly mask"
+                  src="https://images.unsplash.com/photo-1502565042320-68f50b9e1f9d?w=1200&auto=format&fit=crop&q=70"
+                  style="
+                    width: 100%;
+                    border-radius: 14px;
+                    object-fit: cover;
+                    height: 220px;
+                  "
+                />
+              </div>
+              <div class="product-info">
+                <h3>Fly Mask with Ears</h3>
+                <p>UV-protective mesh mask keeps flies away comfortably.</p>
+                <div class="product-price">₹1,759</div>
+                <div class="rating" aria-label="4 out of 5">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                  ><i class="far fa-star"></i>
+                </div>
+                <button class="btn btn-add-cart">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer (same design) -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <div class="footer-logo">
+              <i class="fas fa-paw"></i>
+              <span>Paws & Play</span>
+            </div>
+            <p>Making pets happy, one accessory at a time!</p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="index.html#featured">Featured Products</a></li>
+              <li><a href="index.html#dogs">Dog Accessories</a></li>
+              <li><a href="index.html#cats">Cat Accessories</a></li>
+              <li><a href="index.html#about">About Us</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h3>Customer Service</h3>
+            <ul>
+              <li><a href="index.html#contact">Contact Us</a></li>
+              <li><a href="index.html#shipping">Shipping Info</a></li>
+              <li><a href="index.html#returns">Returns</a></li>
+              <li><a href="index.html#faq">FAQ</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h3>Newsletter</h3>
+            <p>Subscribe for pet care tips and special offers!</p>
+            <div class="newsletter-form">
+              <input type="email" placeholder="Your email address" />
+              <button class="btn btn-primary">Subscribe</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            &copy; 2024 Paws & Play. All rights reserved. Made with ❤️ for pets!
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Login Slider (shared) -->
+    <div class="slider-overlay" id="sliderOverlay">
+      <div class="slider-container">
+        <div class="slider-content">
+          <div class="slider-header">
+            <h2>Welcome Back!</h2>
+            <button class="close-slider" id="closeSlider">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <form class="login-form">
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" placeholder="Enter your email" />
+            </div>
+            <div class="form-group">
+              <label for="password">Password</label>
+              <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+              />
+            </div>
+            <button type="submit" class="btn btn-primary">Login</button>
+            <p class="form-footer">
+              Don't have an account? <a href="#">Sign up here</a>
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
